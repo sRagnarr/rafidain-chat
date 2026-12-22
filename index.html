@@ -1,562 +1,727 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl" data-theme="dark">
+<html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>&#1575;&#1604;&#1585;&#1575;&#1601;&#1583;&#1610;&#1606; &#1588;&#1575;&#1578;</title>
+  <title>الرافدين شات</title>
   <style>
     :root {
-      --bg: #0c1322;
-      --panel: #131d33;
-      --panel-2: #192642;
-      --text: #f3f6ff;
-      --muted: #9fb0d4;
-      --gold: #d6a84f;
-      --gold-soft: rgba(214, 168, 79, 0.16);
-      --accent: #2aabee;
-      --danger: #ef4444;
-      --border: rgba(214, 168, 79, 0.18);
-      --mine: linear-gradient(135deg, #1b6fa8, #2aabee);
-      --other: #1b2844;
+      --bg: #090d16;
+      --surface: rgba(18, 26, 43, 0.88);
+      --surface-2: #162136;
+      --surface-3: #1e2d4a;
+      --text: #f1f5ff;
+      --muted: #93a4c7;
+      --gold: #e2b857;
+      --gold-soft: rgba(226, 184, 87, 0.14);
+      --accent: #38bdf8;
+      --accent-2: #2563eb;
+      --danger: #f43f5e;
+      --border: rgba(148, 163, 184, 0.16);
+      --glass: blur(16px);
     }
-    [data-theme="light"] {
-      --bg: #eef2f7;
-      --panel: #ffffff;
-      --panel-2: #f6f8fb;
-      --text: #0f172a;
-      --muted: #5b6b86;
-      --gold: #b88424;
-      --gold-soft: rgba(184, 132, 36, 0.12);
-      --accent: #0088cc;
-      --danger: #dc2626;
-      --border: rgba(15, 23, 42, 0.12);
-      --mine: linear-gradient(135deg, #0088cc, #2aabee);
-      --other: #ffffff;
-    }
-    * { box-sizing: border-box; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
-    html, body {
+
+    * {
+      box-sizing: border-box;
       margin: 0;
       padding: 0;
-      height: 100dvh;
-      width: 100%;
-      overflow: hidden;
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
       background:
-        radial-gradient(circle at 15% 10%, rgba(214,168,79,0.12), transparent 35%),
-        radial-gradient(circle at 85% 90%, rgba(42,171,238,0.12), transparent 40%),
+        radial-gradient(circle at 15% 10%, rgba(56, 189, 248, 0.12), transparent 35%),
+        radial-gradient(circle at 85% 90%, rgba(226, 184, 87, 0.11), transparent 35%),
         var(--bg);
       color: var(--text);
-    }
-    .app {
-      width: 100%;
       height: 100dvh;
-      max-width: 1100px;
-      margin: 0 auto;
-      background: var(--panel);
-      border-inline: 1px solid var(--border);
-      display: grid;
-      grid-template-columns: 280px 1fr;
+      display: flex;
+      flex-direction: column;
       overflow: hidden;
     }
-    .iraq-arch-bar {
-      height: 4px;
-      flex-shrink: 0;
-      background: repeating-linear-gradient(
-        90deg,
-        var(--gold) 0 14px,
-        transparent 14px 20px,
-        var(--accent) 20px 28px,
-        transparent 28px 34px
-      );
-      opacity: 0.9;
-    }
-    .sidebar {
-      background: var(--panel-2);
-      border-left: 1px solid var(--border);
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-      padding: 14px;
-      height: 100dvh;
-    }
-    .brand {
+
+    .hidden { display: none !important; }
+
+    /* شاشة الدخول */
+    #login-screen {
+      position: fixed;
+      inset: 0;
+      z-index: 200;
       display: flex;
       align-items: center;
-      gap: 10px;
-      padding: 6px 4px 10px;
-      border-bottom: 1px solid var(--border);
+      justify-content: center;
+      padding: 20px;
+      background: rgba(9, 13, 22, 0.92);
+      backdrop-filter: var(--glass);
     }
-    .emblem {
+
+    .login-card {
+      width: 100%;
+      max-width: 390px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 28px 22px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+    }
+
+    .brand-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: var(--gold-soft);
+      color: var(--gold);
+      font-size: 0.78rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .login-card h1 { font-size: 1.55rem; margin-bottom: 6px; }
+    .login-card p { color: var(--muted); font-size: 0.9rem; margin-bottom: 20px; }
+
+    .field {
+      width: 100%;
+      padding: 13px 15px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 0.98rem;
+      margin-bottom: 12px;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+    .field:focus { border-color: var(--accent); }
+
+    .primary-btn {
+      width: 100%;
+      padding: 13px;
+      border: none;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--accent-2), var(--accent));
+      color: #fff;
+      font-weight: 700;
+      font-size: 1rem;
+      cursor: pointer;
+    }
+
+    #login-error {
+      color: var(--danger);
+      font-size: 0.85rem;
+      margin-top: 10px;
+      min-height: 18px;
+      text-align: center;
+    }
+
+    /* الهيدر */
+    header {
+      background: var(--surface);
+      backdrop-filter: var(--glass);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .header-left { display: flex; align-items: center; gap: 10px; }
+    .avatar {
       width: 38px;
       height: 38px;
-      border-radius: 14px 14px 4px 4px;
-      background: var(--gold-soft);
-      border: 1px solid var(--gold);
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--gold), #b47b2b);
+      color: #090d16;
       display: grid;
       place-items: center;
-      font-size: 20px;
+      font-weight: 900;
+      font-size: 1rem;
     }
-    .brand h1 { margin: 0; font-size: 16px; }
-    .brand small { color: var(--muted); font-size: 11px; display: block; }
-    .rooms { display: flex; flex-direction: column; gap: 6px; }
-    .room-btn {
-      width: 100%;
-      border: 1px solid transparent;
-      background: transparent;
-      color: var(--text);
-      padding: 10px 12px;
-      border-radius: 14px;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      font-size: 14px;
-      text-align: right;
-    }
-    .room-btn.active, .room-btn:hover {
+    .title-wrap h2 { font-size: 1.05rem; display: flex; align-items: center; gap: 6px; }
+    .badge {
+      font-size: 0.68rem;
+      padding: 2px 7px;
+      border-radius: 999px;
       background: var(--gold-soft);
-      border-color: var(--border);
+      color: var(--gold);
+      border: 1px solid rgba(226, 184, 87, 0.35);
     }
-    .sidebar-foot {
-      margin-top: auto;
-      border-top: 1px solid var(--border);
-      padding-top: 12px;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
+    .status-text { font-size: 0.75rem; color: var(--muted); }
+
+    .header-actions { display: flex; gap: 6px; }
+    .icon-btn {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 7px 10px;
+      border-radius: 11px;
+      font-size: 0.8rem;
+      cursor: pointer;
     }
-    .chip { font-size: 12px; color: var(--muted); word-break: break-word; }
-    .main { display: flex; flex-direction: column; min-width: 0; height: 100dvh; position: relative; }
-    .topbar {
-      padding: 10px 14px;
-      border-bottom: 1px solid var(--border);
+    .icon-btn.danger { color: #fda4af; border-color: rgba(244, 63, 94, 0.35); }
+
+    /* شريط الإعلان المثبت */
+    #pinned-bar {
+      background: rgba(226, 184, 87, 0.09);
+      border-bottom: 1px solid rgba(226, 184, 87, 0.22);
+      padding: 8px 14px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
-      flex-shrink: 0;
-      background: var(--panel);
-      z-index: 2;
+      gap: 10px;
+      font-size: 0.84rem;
     }
-    .topbar-left, .topbar-right { display: flex; align-items: center; gap: 8px; }
-    .btn {
-      border: 1px solid var(--border);
-      background: var(--panel-2);
-      color: var(--text);
-      padding: 8px 12px;
-      border-radius: 12px;
-      cursor: pointer;
-      font-size: 13px;
-      font-weight: 600;
-    }
-    .btn-accent { background: var(--accent); border-color: transparent; color: #fff; }
-    .btn-gold { background: var(--gold-soft); border-color: var(--gold); color: var(--gold); }
-    .btn-danger { background: rgba(239,68,68,0.14); border-color: rgba(239,68,68,0.35); color: var(--danger); }
-    .search {
-      background: var(--panel-2);
-      border: 1px solid var(--border);
-      color: var(--text);
-      border-radius: 12px;
-      padding: 7px 10px;
-      font-size: 13px;
-      width: 140px;
-    }
-    .messages {
+    #pinned-text { color: #fde68a; flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+    /* منطقة الرسائل */
+    #messages {
       flex: 1;
       overflow-y: auto;
-      padding: 14px;
+      padding: 14px 12px 18px;
       display: flex;
       flex-direction: column;
       gap: 10px;
-      background-color: var(--bg);
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 80 80'%3E%3Cg fill='none' stroke='%23d6a84f' stroke-opacity='0.14' stroke-width='1'%3E%3Cpath d='M40 6 L74 40 L40 74 L6 40 Z'/%3E%3Ccircle cx='40' cy='40' r='12'/%3E%3Cpath d='M20 40 Q40 16 60 40 Q40 64 20 40 Z'/%3E%3C/g%3E%3C/svg%3E");
+      scroll-behavior: smooth;
     }
-    .msg {
-      max-width: 78%;
-      background: var(--other);
+
+    .msg-row {
+      display: flex;
+      align-items: flex-end;
+      gap: 6px;
+      max-width: 86%;
+      animation: popIn 0.18s ease-out;
+    }
+    .msg-row.mine { align-self: flex-start; flex-direction: row-reverse; }
+    .msg-row.other { align-self: flex-end; }
+
+    @keyframes popIn {
+      from { opacity: 0; transform: translateY(6px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .bubble {
+      background: var(--surface-2);
       border: 1px solid var(--border);
-      border-radius: 18px 18px 4px 18px;
+      border-radius: 18px;
       padding: 9px 13px;
-      align-self: flex-start;
-      box-shadow: 0 4px 14px rgba(0,0,0,0.08);
+      min-width: 92px;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.22);
     }
-    .msg.mine {
-      background: var(--mine);
+    .msg-row.mine .bubble {
+      background: linear-gradient(145deg, #1d4ed8, #0284c7);
+      border-color: rgba(125, 211, 252, 0.25);
+    }
+
+    .sender {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--gold);
+      margin-bottom: 3px;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .msg-row.mine .sender { color: #e0f2fe; }
+
+    .reply-quote {
+      background: rgba(0, 0, 0, 0.22);
+      border-right: 3px solid var(--gold);
+      padding: 5px 8px;
+      border-radius: 8px;
+      margin-bottom: 6px;
+      font-size: 0.78rem;
+      color: rgba(255, 255, 255, 0.85);
+      cursor: pointer;
+    }
+    .reply-quote strong { display: block; font-size: 0.72rem; color: var(--gold); }
+
+    .msg-text { font-size: 0.96rem; line-height: 1.48; word-break: break-word; }
+    .meta {
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      gap: 6px;
+      margin-top: 4px;
+      font-size: 0.68rem;
+      color: rgba(255, 255, 255, 0.65);
+    }
+
+    .menu-trigger {
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      font-size: 1.05rem;
+      padding: 4px;
+      cursor: pointer;
+      border-radius: 8px;
+    }
+
+    /* قائمة إجراءات الرسالة المنبثقة */
+    #msg-menu {
+      position: fixed;
+      z-index: 150;
+      background: var(--surface-3);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 6px;
+      display: flex;
+      flex-direction: column;
+      min-width: 135px;
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.45);
+    }
+    #msg-menu button {
+      background: transparent;
+      border: none;
+      color: var(--text);
+      text-align: right;
+      padding: 9px 12px;
+      border-radius: 9px;
+      font-size: 0.88rem;
+      cursor: pointer;
+    }
+    #msg-menu button:hover { background: rgba(255, 255, 255, 0.08); }
+    #msg-menu button.del { color: #fda4af; }
+
+    /* شريط الرد النشط */
+    #reply-bar {
+      background: var(--surface-2);
+      border-top: 1px solid var(--border);
+      padding: 8px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 0.84rem;
+    }
+    #reply-preview { border-right: 3px solid var(--accent); padding-right: 8px; flex: 1; overflow: hidden; }
+    #reply-preview span { display: block; color: var(--muted); font-size: 0.78rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+    /* لوحة الإيموجي (تختفي وتظهر بزر) */
+    #emoji-panel {
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      padding: 10px 12px;
+      display: grid;
+      grid-template-columns: repeat(8, 1fr);
+      gap: 6px;
+      max-height: 170px;
+      overflow-y: auto;
+    }
+    .emoji-item {
+      background: var(--surface-2);
+      border: none;
+      border-radius: 10px;
+      padding: 7px 0;
+      font-size: 1.2rem;
+      cursor: pointer;
+    }
+
+    /* شريط الإدخال السفلي */
+    footer {
+      background: var(--surface);
+      backdrop-filter: var(--glass);
+      border-top: 1px solid var(--border);
+      padding: 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    #emoji-toggle {
+      width: 44px;
+      height: 44px;
+      border-radius: 13px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--gold);
+      font-size: 1.25rem;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    #msg-input {
+      flex: 1;
+      height: 44px;
+      padding: 0 14px;
+      border-radius: 13px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 0.98rem;
+      outline: none;
+    }
+    #msg-input:focus { border-color: var(--accent); }
+
+    #send-btn {
+      height: 44px;
+      padding: 0 18px;
+      border: none;
+      border-radius: 13px;
+      background: linear-gradient(135deg, var(--accent-2), var(--accent));
       color: #fff;
-      border-color: transparent;
-      border-radius: 18px 18px 18px 4px;
-      align-self: flex-end;
+      font-weight: 700;
+      cursor: pointer;
+      flex-shrink: 0;
     }
-    .msg-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; font-size: 11px; opacity: 0.85; margin-bottom: 4px; }
-    .reply-box { background: rgba(0,0,0,0.16); border-right: 3px solid var(--gold); padding: 5px 8px; border-radius: 8px; font-size: 12px; margin-bottom: 6px; }
-    .msg-body { font-size: 14px; line-height: 1.5; white-space: pre-wrap; word-break: break-word; }
-    .msg-actions { display: flex; align-items: center; gap: 6px; margin-top: 6px; flex-wrap: wrap; }
-    .react-pill { border: 1px solid var(--border); background: rgba(255,255,255,0.08); color: inherit; border-radius: 999px; padding: 2px 7px; font-size: 11px; cursor: pointer; }
-    .mini-btn { background: transparent; border: none; color: inherit; opacity: 0.72; font-size: 11px; cursor: pointer; padding: 0 4px; }
-    .reply-bar { flex-shrink: 0; display: flex; align-items: center; justify-content: space-between; padding: 7px 14px; background: var(--panel-2); border-top: 1px solid var(--border); font-size: 12px; }
-    .composer-wrap { flex-shrink: 0; position: relative; background: var(--panel); border-top: 1px solid var(--border); }
-    .composer { padding: 10px 12px; display: flex; align-items: center; gap: 8px; }
-    .composer input { flex: 1; min-width: 0; background: var(--panel-2); border: 1px solid var(--border); color: var(--text); border-radius: 14px; padding: 11px 12px; font-size: 14px; }
-    .emoji-popover { position: absolute; bottom: 64px; right: 12px; width: min(340px, 92vw); background: var(--panel); border: 1px solid var(--gold); border-radius: 16px; padding: 10px; box-shadow: 0 18px 40px rgba(0,0,0,0.45); z-index: 20; }
-    .emoji-tabs { display: flex; gap: 6px; margin-bottom: 8px; }
-    .emoji-grid { display: grid; grid-template-columns: repeat(8, 1fr); gap: 4px; max-height: 170px; overflow-y: auto; }
-    .emoji-item { border: none; background: transparent; font-size: 20px; padding: 5px; border-radius: 8px; cursor: pointer; }
-    .emoji-item:hover { background: var(--gold-soft); }
-    .overlay { position: fixed; inset: 0; background: rgba(6, 10, 20, 0.92); backdrop-filter: blur(8px); display: grid; place-items: center; padding: 16px; z-index: 40; }
-    .card { width: 100%; max-width: 400px; background: var(--panel); border: 1px solid var(--gold); border-radius: 20px; padding: 22px; display: flex; flex-direction: column; gap: 12px; text-align: center; }
-    .card input { background: var(--panel-2); border: 1px solid var(--border); color: var(--text); border-radius: 12px; padding: 12px; font-size: 15px; text-align: center; }
-    .hidden { display: none !important; }
-    .err { color: var(--danger); font-size: 13px; min-height: 18px; }
-    @media (max-width: 800px) {
-      .app { grid-template-columns: 1fr; border-inline: none; }
-      .sidebar { display: none; }
-      .sidebar.open { display: flex; position: fixed; inset: 0 0 0 auto; width: 270px; z-index: 30; box-shadow: -8px 0 30px rgba(0,0,0,0.5); }
-    }
+
+    .highlight { outline: 2px solid var(--gold); }
   </style>
 </head>
 <body>
 
-<div class="app">
-  <aside id="sidebar" class="sidebar">
-    <div class="iraq-arch-bar"></div>
-    <div class="brand">
-      <div class="emblem">&#127994;</div>
-      <div>
-        <h1 id="brandName"></h1>
-        <small id="brandSub"></small>
+  <!-- شاشة الدخول -->
+  <div id="login-screen">
+    <div class="login-card">
+      <div class="brand-pill">الرافدين شات • مباشر</div>
+      <h1>أهلاً بك</h1>
+      <p>سجّل اسمك ورمز الدخول للانضمام إلى الغرفة</p>
+      <input id="username-input" class="field" type="text" placeholder="الاسم (مثلاً: ثائر)" maxlength="24" />
+      <input id="code-input" class="field" type="password" placeholder="رمز الدخول" />
+      <button id="login-btn" class="primary-btn">دخول فوري</button>
+      <div id="login-error"></div>
+    </div>
+  </div>
+
+  <!-- الهيدر -->
+  <header>
+    <div class="header-left">
+      <div class="avatar">ر</div>
+      <div class="title-wrap">
+        <h2>
+          الرافدين شات
+          <span id="admin-badge" class="badge hidden">مشرف</span>
+        </h2>
+        <div id="me-label" class="status-text">متصل الآن</div>
       </div>
     </div>
-
-    <div class="rooms" id="roomsList">
-      <button class="room-btn active" data-room="messages" data-label="general"></button>
-      <button class="room-btn" data-room="rooms/study/messages" data-label="study"></button>
-      <button class="room-btn" data-room="rooms/announcements/messages" data-label="announcements"></button>
+    <div class="header-actions">
+      <button id="pin-btn" class="icon-btn hidden" title="تعديل الإعلان">إعلان</button>
+      <button id="clear-btn" class="icon-btn danger hidden">مسح</button>
+      <button id="logout-btn" class="icon-btn">خروج</button>
     </div>
+  </header>
 
-    <div class="sidebar-foot">
-      <div id="userChip" class="chip"></div>
-      <div style="display:flex; gap:8px;">
-        <button id="themeBtn" class="btn" style="flex:1;">&#9728;&#65039; / &#127769;</button>
-        <button id="logoutBtn" class="btn btn-danger"></button>
-      </div>
+  <!-- الإعلان المثبت -->
+  <div id="pinned-bar" class="hidden">
+    <span id="pinned-text"></span>
+    <button id="unpin-btn" class="icon-btn hidden">إخفاء</button>
+  </div>
+
+  <!-- الرسائل -->
+  <main id="messages"></main>
+
+  <!-- قائمة إجراءات الرسالة -->
+  <div id="msg-menu" class="hidden">
+    <button id="menu-reply">↩ رد على الرسالة</button>
+    <button id="menu-copy">📋 نسخ النص</button>
+    <button id="menu-delete" class="del hidden">🗑 حذف الرسالة</button>
+  </div>
+
+  <!-- شريط الرد -->
+  <div id="reply-bar" class="hidden">
+    <div id="reply-preview">
+      <strong id="reply-author" style="color:var(--accent);font-size:0.78rem;"></strong>
+      <span id="reply-snippet"></span>
     </div>
-  </aside>
+    <button id="cancel-reply" class="icon-btn">✕</button>
+  </div>
 
-  <main class="main">
-    <div class="iraq-arch-bar"></div>
-    <header class="topbar">
-      <div class="topbar-left">
-        <button id="menuBtn" class="btn">&#9776;</button>
-        <strong id="roomTitle"></strong>
-      </div>
-      <div class="topbar-right">
-        <input id="searchInput" class="search" type="search" />
-      </div>
-    </header>
+  <!-- لوحة الإيموجي المخفية -->
+  <div id="emoji-panel" class="hidden"></div>
 
-    <div id="messages" class="messages"></div>
+  <!-- شريط الكتابة -->
+  <footer>
+    <button id="emoji-toggle" type="button" title="الإيموجي">☺</button>
+    <input id="msg-input" type="text" placeholder="اكتب رسالتك..." autocomplete="off" />
+    <button id="send-btn" type="button">إرسال</button>
+  </footer>
 
-    <div id="replyBar" class="reply-bar hidden">
-      <span><span id="replyLabel"></span> <strong id="replyPreview"></strong></span>
-      <button id="cancelReplyBtn" class="mini-btn">&#10005;</button>
-    </div>
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import {
+      getDatabase, ref, push, set, remove,
+      onChildAdded, onChildRemoved, onValue
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
 
-    <div class="composer-wrap">
-      <div id="emojiPopover" class="emoji-popover hidden">
-        <div class="emoji-tabs">
-          <button type="button" class="btn btn-gold" data-tab="iraq" style="padding:5px 10px; font-size:12px;" id="tabIraq"></button>
-          <button type="button" class="btn" data-tab="tg" style="padding:5px 10px; font-size:12px;" id="tabTg"></button>
-        </div>
-        <div id="emojiGrid" class="emoji-grid"></div>
-      </div>
+    const STUDENT_CODE = "@sRagnar";
+    const ADMIN_CODE   = "@ThaerAdmin";
 
-      <form id="composer" class="composer">
-        <button type="button" id="emojiBtn" class="btn btn-gold">&#128522;</button>
-        <input id="msgInput" type="text" autocomplete="off" required />
-        <button type="submit" class="btn btn-accent" id="sendBtn"></button>
-      </form>
-    </div>
-  </main>
-</div>
-
-<!-- شاشة قفل الرمز السري -->
-<div id="lockModal" class="overlay">
-  <form id="lockForm" class="card">
-    <div class="iraq-arch-bar"></div>
-    <div style="font-size:38px;">&#128274;</div>
-    <h3 id="lockTitle" style="margin:0;"></h3>
-    <input id="nameInput" type="text" required />
-    <input id="pinInput" type="password" autocomplete="off" required />
-    <button type="submit" id="unlockBtn" class="btn btn-accent" style="padding:12px; font-size:15px;"></button>
-    <div id="lockErr" class="err"></div>
-  </form>
-</div>
-
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
-
-<script>
-  const ACCESS_CODE = "@sRagnar";
-
-  const T = {
-    brand: "\u0627\u0644\u0631\u0627\u0641\u062f\u064a\u0646 \u0634\u0627\u062a",
-    sub: "\u0645\u0646\u0635\u0629 \u0637\u0644\u0627\u0628 \u2022 \u0647\u0648\u064a\u0629 \u0639\u0631\u0627\u0642\u064a\u0629",
-    general: "\ud83c\udfdb\ufe0f \u0627\u0644\u062f\u0631\u062f\u0634\u0629 \u0627\u0644\u0639\u0627\u0645\u0629",
-    study: "\ud83d\udcda \u0645\u0630\u0627\u0643\u0631\u0629 \u0648\u0645\u0634\u0627\u0631\u064a\u0639",
-    announcements: "\ud83d\udce3 \u0625\u0639\u0644\u0627\u0646\u0627\u062a \u0627\u0644\u0637\u0644\u0627\u0628",
-    logout: "\u0642\u0641\u0644 / \u062e\u0631\u0648\u062c",
-    search: "\u0628\u062d\u062b...",
-    replyTo: "\u0631\u062f \u0639\u0644\u0649:",
-    tabIraq: "\u0631\u0645\u0648\u0632 \u0639\u0631\u0627\u0642\u064a\u0629",
-    tabTg: "\u0625\u064a\u0645\u0648\u062c\u064a \u062a\u064a\u0644\u064a\u062c\u0631\u0627\u0645",
-    msgPh: "\u0627\u0643\u062a\u0628 \u0631\u0633\u0627\u0644\u062a\u0643...",
-    send: "\u0625\u0631\u0633\u0627\u0644 \u27a4",
-    lockTitle: "\u0623\u062f\u062e\u0644 \u0627\u0633\u0645\u0643 \u0648\u0631\u0645\u0632 \u0627\u0644\u062f\u062e\u0648\u0644",
-    namePh: "\u0627\u0633\u0645\u0643 (\u0645\u062b\u0627\u0644: \u062b\u0627\u0626\u0631)",
-    pinPh: "\u0631\u0645\u0632 \u0627\u0644\u062f\u062e\u0648\u0644",
-    unlock: "\u062f\u062e\u0648\u0644 \u0644\u0644\u0634\u0627\u062a",
-    wrongPin: "\u0631\u0645\u0632 \u0627\u0644\u062f\u062e\u0648\u0644 \u063a\u0644\u0637!",
-    reply: "\u0631\u062f",
-    del: "\u062d\u0630\u0641",
-    sendErr: "\u062a\u0639\u0630\u0631 \u0627\u0644\u0625\u0631\u0633\u0627\u0644: "
-  };
-
-  document.getElementById("brandName").textContent = T.brand;
-  document.getElementById("brandSub").textContent = T.sub;
-  document.getElementById("logoutBtn").textContent = T.logout;
-  document.getElementById("searchInput").placeholder = T.search;
-  document.getElementById("replyLabel").textContent = T.replyTo;
-  document.getElementById("tabIraq").textContent = T.tabIraq;
-  document.getElementById("tabTg").textContent = T.tabTg;
-  document.getElementById("msgInput").placeholder = T.msgPh;
-  document.getElementById("sendBtn").textContent = T.send;
-  document.getElementById("lockTitle").textContent = T.lockTitle;
-  document.getElementById("nameInput").placeholder = T.namePh;
-  document.getElementById("pinInput").placeholder = T.pinPh;
-  document.getElementById("unlockBtn").textContent = T.unlock;
-  document.querySelectorAll(".room-btn").forEach(btn => { btn.textContent = T[btn.dataset.label] || btn.dataset.room; });
-  document.getElementById("roomTitle").textContent = T.general;
-
-  const firebaseConfig = {
-    apiKey: "AIzaSyBVur2I3XoUhE1CkCtKakTxv4KfNDL3Scw",
-    authDomain: "studentchat-ca446.firebaseapp.com",
-    databaseURL: "https://studentchat-ca446-default-rtdb.firebaseio.com",
-    projectId: "studentchat-ca446",
-    storageBucket: "studentchat-ca446.firebasestorage.app",
-    messagingSenderId: "484697552629",
-    appId: "1:484697552629:web:8d62c74131b38a0f1f77bc",
-    measurementId: "G-QL42XQEGY2"
-  };
-
-  firebase.initializeApp(firebaseConfig);
-  const db = firebase.database();
-
-  const EMOJIS = {
-    iraq: ["\ud83c\udffa","\ud83c\udf34","\ud83c\udfdb\ufe0f","\u2600\ufe0f","\ud83e\udd85","\ud83d\udd4c","\ud83c\udf19","\u270d\ufe0f","\ud83c\udfb6","\u2615","\ud83e\udee6","\ud83e\udd81","\ud83c\udff9","\ud83c\udf3e","\ud83e\ude94","\u2728","\ud83e\udef6","\ud83d\udd25","\ud83d\udcaa","\ud83d\udc51"],
-    tg: ["\ud83d\ude02","\u2764\ufe0f","\ud83d\udd25","\ud83d\udc4d","\ud83d\udc4f","\ud83e\udd29","\ud83d\ude0e","\ud83e\udd7a","\ud83e\udd14","\ud83e\udee1","\ud83c\udf89","\ud83d\udcaf","\ud83d\udcda","\u270f\ufe0f","\ud83c\udf93","\ud83d\ude80","\ud83d\udcac","\ud83d\udccc","\u2705","\ud83e\udd73"]
-  };
-  const QUICK_REACTIONS = ["\ud83d\udc4d","\u2764\ufe0f","\ud83d\udd25"];
-
-  let myName = localStorage.getItem("rafidain_name") || "";
-  let myId = localStorage.getItem("rafidain_id") || ("u_" + Math.random().toString(36).slice(2, 10));
-  localStorage.setItem("rafidain_id", myId);
-  let unlocked = localStorage.getItem("rafidain_unlocked") === "1";
-
-  let currentPath = "messages", activeRef = null, cachedMessages = [], replyTarget = null, activeEmojiTab = "iraq";
-  const messagesEl = document.getElementById("messages");
-  const msgInput = document.getElementById("msgInput");
-  const emojiPopover = document.getElementById("emojiPopover");
-  const emojiGrid = document.getElementById("emojiGrid");
-
-  function openChat() {
-    document.getElementById("lockModal").classList.add("hidden");
-    document.getElementById("userChip").textContent = myName;
-    subscribeRoom();
-  }
-
-  if (unlocked && myName) {
-    openChat();
-  } else if (myName) {
-    document.getElementById("nameInput").value = myName;
-  }
-
-  document.getElementById("lockForm").onsubmit = (e) => {
-    e.preventDefault();
-    const name = document.getElementById("nameInput").value.trim();
-    const pin = document.getElementById("pinInput").value.trim();
-    if (pin !== ACCESS_CODE) {
-      document.getElementById("lockErr").textContent = T.wrongPin;
-      return;
-    }
-    myName = name;
-    unlocked = true;
-    localStorage.setItem("rafidain_name", myName);
-    localStorage.setItem("rafidain_unlocked", "1");
-    document.getElementById("lockErr").textContent = "";
-    openChat();
-  };
-
-  document.getElementById("logoutBtn").onclick = () => {
-    localStorage.removeItem("rafidain_unlocked");
-    unlocked = false;
-    if (activeRef) activeRef.off();
-    document.getElementById("lockModal").classList.remove("hidden");
-    document.getElementById("pinInput").value = "";
-  };
-
-  function renderEmojiGrid() {
-    emojiGrid.innerHTML = "";
-    (EMOJIS[activeEmojiTab] || []).forEach(em => {
-      const b = document.createElement("button");
-      b.type = "button";
-      b.className = "emoji-item";
-      b.textContent = em;
-      b.onclick = () => { msgInput.value += em; msgInput.focus(); };
-      emojiGrid.appendChild(b);
-    });
-  }
-  renderEmojiGrid();
-
-  document.getElementById("emojiBtn").onclick = () => emojiPopover.classList.toggle("hidden");
-  document.querySelectorAll(".emoji-tabs .btn").forEach(btn => {
-    btn.onclick = () => {
-      document.querySelectorAll(".emoji-tabs .btn").forEach(b => b.classList.remove("btn-gold"));
-      btn.classList.add("btn-gold");
-      activeEmojiTab = btn.dataset.tab;
-      renderEmojiGrid();
+    const firebaseConfig = {
+      projectId: "studentchat-ca446",
+      databaseURL: "https://studentchat-ca446-default-rtdb.firebaseio.com"
     };
-  });
 
-  document.getElementById("themeBtn").onclick = () => {
-    const html = document.documentElement;
-    html.dataset.theme = html.dataset.theme === "dark" ? "light" : "dark";
-  };
-  document.getElementById("menuBtn").onclick = () => document.getElementById("sidebar").classList.toggle("open");
+    const app = initializeApp(firebaseConfig);
+    const db = getDatabase(app);
+    const messagesRef = ref(db, "messages");
+    const pinnedRef = ref(db, "pinnedAnnouncement");
 
-  document.querySelectorAll(".room-btn").forEach(btn => {
-    btn.onclick = () => {
-      document.querySelectorAll(".room-btn").forEach(b => b.classList.remove("active"));
-      btn.classList.add("active");
-      currentPath = btn.dataset.room;
-      document.getElementById("roomTitle").textContent = T[btn.dataset.label] || btn.dataset.room;
-      document.getElementById("sidebar").classList.remove("open");
-      if (unlocked) subscribeRoom();
-    };
-  });
+    const EMOJIS = [
+      "😂","🔥","❤️","👍","👏","🤝","🫡","✨",
+      "😎","🤩","😭","🙏","💯","⚡","🎯","🇮🇶",
+      "⚽","🏆","👑","⚔️","🛡️","📚","☕","🌙"
+    ];
 
-  document.getElementById("searchInput").oninput = () => renderMessages();
-  document.getElementById("cancelReplyBtn").onclick = () => { replyTarget = null; document.getElementById("replyBar").classList.add("hidden"); };
+    let currentUser = localStorage.getItem("raf_user") || "";
+    let isAdmin = localStorage.getItem("raf_admin") === "1";
+    let activeReply = null;
+    let menuTarget = null;
+    let started = false;
 
-  function subscribeRoom() {
-    if (activeRef) activeRef.off();
-    activeRef = db.ref(currentPath).limitToLast(150);
-    activeRef.on("value", (snap) => {
-      const raw = snap.val() || {};
-      cachedMessages = Object.entries(raw).map(([id, m]) => ({ id, ...m })).sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0));
-      renderMessages();
-    });
-  }
+    const loginScreen = document.getElementById("login-screen");
+    const usernameInput = document.getElementById("username-input");
+    const codeInput = document.getElementById("code-input");
+    const loginBtn = document.getElementById("login-btn");
+    const loginError = document.getElementById("login-error");
+    const adminBadge = document.getElementById("admin-badge");
+    const meLabel = document.getElementById("me-label");
+    const pinBtn = document.getElementById("pin-btn");
+    const clearBtn = document.getElementById("clear-btn");
+    const logoutBtn = document.getElementById("logout-btn");
+    const pinnedBar = document.getElementById("pinned-bar");
+    const pinnedText = document.getElementById("pinned-text");
+    const unpinBtn = document.getElementById("unpin-btn");
+    const messagesEl = document.getElementById("messages");
+    const msgMenu = document.getElementById("msg-menu");
+    const menuReply = document.getElementById("menu-reply");
+    const menuCopy = document.getElementById("menu-copy");
+    const menuDelete = document.getElementById("menu-delete");
+    const replyBar = document.getElementById("reply-bar");
+    const replyAuthor = document.getElementById("reply-author");
+    const replySnippet = document.getElementById("reply-snippet");
+    const cancelReply = document.getElementById("cancel-reply");
+    const emojiPanel = document.getElementById("emoji-panel");
+    const emojiToggle = document.getElementById("emoji-toggle");
+    const msgInput = document.getElementById("msg-input");
+    const sendBtn = document.getElementById("send-btn");
 
-  function renderMessages() {
-    const q = document.getElementById("searchInput").value.trim().toLowerCase();
-    const list = q ? cachedMessages.filter(m => (m.text || "").toLowerCase().includes(q) || (m.senderName || "").toLowerCase().includes(q)) : cachedMessages;
-    messagesEl.innerHTML = "";
-
-    list.forEach(m => {
-      const mine = m.senderId === myId;
-      const div = document.createElement("div");
-      div.className = "msg" + (mine ? " mine" : "");
-
-      const head = document.createElement("div");
-      head.className = "msg-head";
-      const time = m.createdAt ? new Date(m.createdAt).toLocaleTimeString("ar-IQ", { hour: "2-digit", minute: "2-digit" }) : "";
-      const author = document.createElement("span");
-      author.textContent = m.senderName || m.senderEmail || "عضو";
-      const timeEl = document.createElement("span");
-      timeEl.textContent = time;
-      head.append(author, timeEl);
-      div.appendChild(head);
-
-      if (m.replyTo) {
-        const rb = document.createElement("div");
-        rb.className = "reply-box";
-        rb.textContent = "\u21a9 " + m.replyTo;
-        div.appendChild(rb);
-      }
-
-      const body = document.createElement("div");
-      body.className = "msg-body";
-      body.textContent = m.text || "";
-      div.appendChild(body);
-
-      const actions = document.createElement("div");
-      actions.className = "msg-actions";
-
-      Object.entries(m.reactions || {}).forEach(([em, users]) => {
-        const count = Object.keys(users || {}).length;
-        if (!count) return;
-        const pill = document.createElement("button");
-        pill.className = "react-pill";
-        pill.textContent = `${em} ${count}`;
-        pill.onclick = () => toggleReaction(m.id, em);
-        actions.appendChild(pill);
-      });
-
-      QUICK_REACTIONS.forEach(em => {
-        const b = document.createElement("button");
-        b.className = "mini-btn";
-        b.textContent = em;
-        b.onclick = () => toggleReaction(m.id, em);
-        actions.appendChild(b);
-      });
-
-      const rep = document.createElement("button");
-      rep.className = "mini-btn";
-      rep.textContent = T.reply;
-      rep.onclick = () => {
-        replyTarget = (m.text || "").slice(0, 60);
-        document.getElementById("replyPreview").textContent = replyTarget;
-        document.getElementById("replyBar").classList.remove("hidden");
+    // بناء لوحة الإيموجي
+    EMOJIS.forEach((em) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "emoji-item";
+      btn.textContent = em;
+      btn.onclick = () => {
+        msgInput.value += em;
         msgInput.focus();
       };
-      actions.appendChild(rep);
-
-      if (mine) {
-        const del = document.createElement("button");
-        del.className = "mini-btn";
-        del.textContent = T.del;
-        del.onclick = () => db.ref(`${currentPath}/${m.id}`).remove().catch(e => alert(e.message));
-        actions.appendChild(del);
-      }
-
-      div.appendChild(actions);
-      messagesEl.appendChild(div);
+      emojiPanel.appendChild(btn);
     });
-    messagesEl.scrollTop = messagesEl.scrollHeight;
-  }
 
-  async function toggleReaction(msgId, em) {
-    const ref = db.ref(`${currentPath}/${msgId}/reactions/${em}/${myId}`);
-    const snap = await ref.get();
-    if (snap.exists()) await ref.remove(); else await ref.set(true);
-  }
+    emojiToggle.onclick = (e) => {
+      e.stopPropagation();
+      emojiPanel.classList.toggle("hidden");
+      msgMenu.classList.add("hidden");
+    };
 
-  document.getElementById("composer").onsubmit = async (e) => {
-    e.preventDefault();
-    const text = msgInput.value.trim();
-    if (!text) return;
-    try {
-      await db.ref(currentPath).push({
+    document.addEventListener("click", (e) => {
+      if (!emojiPanel.contains(e.target) && e.target !== emojiToggle) {
+        emojiPanel.classList.add("hidden");
+      }
+      if (!msgMenu.contains(e.target) && !e.target.classList.contains("menu-trigger")) {
+        msgMenu.classList.add("hidden");
+      }
+    });
+
+    function syncUI() {
+      if (!currentUser) {
+        loginScreen.classList.remove("hidden");
+        return;
+      }
+      loginScreen.classList.add("hidden");
+      adminBadge.classList.toggle("hidden", !isAdmin);
+      pinBtn.classList.toggle("hidden", !isAdmin);
+      clearBtn.classList.toggle("hidden", !isAdmin);
+      unpinBtn.classList.toggle("hidden", !isAdmin);
+      menuDelete.classList.toggle("hidden", !isAdmin);
+      meLabel.textContent = `أنت: ${currentUser}`;
+    }
+
+    loginBtn.onclick = () => {
+      const name = usernameInput.value.trim();
+      const code = codeInput.value.trim();
+      if (!name) {
+        loginError.textContent = "اكتب اسمك أولاً.";
+        return;
+      }
+      if (code === ADMIN_CODE) {
+        isAdmin = true;
+      } else if (code === STUDENT_CODE) {
+        isAdmin = false;
+      } else {
+        loginError.textContent = "رمز الدخول غير صحيح.";
+        return;
+      }
+      currentUser = name;
+      localStorage.setItem("raf_user", currentUser);
+      localStorage.setItem("raf_admin", isAdmin ? "1" : "0");
+      loginError.textContent = "";
+      messagesEl.innerHTML = "";
+      syncUI();
+      startListeners();
+    };
+
+    logoutBtn.onclick = () => {
+      localStorage.removeItem("raf_user");
+      localStorage.removeItem("raf_admin");
+      location.reload();
+    };
+
+    pinBtn.onclick = () => {
+      const txt = prompt("اكتب نص الإعلان المثبت للطلاب:");
+      if (txt !== null) {
+        const clean = txt.trim();
+        clean ? set(pinnedRef, clean) : remove(pinnedRef);
+      }
+    };
+
+    unpinBtn.onclick = () => remove(pinnedRef);
+
+    clearBtn.onclick = () => {
+      if (isAdmin && confirm("متأكد تريد مسح كل رسائل الغرفة؟")) {
+        remove(messagesRef);
+        messagesEl.innerHTML = "";
+      }
+    };
+
+    function setReply(payload) {
+      activeReply = payload;
+      replyAuthor.textContent = `رد على ${payload.user}`;
+      replySnippet.textContent = payload.text;
+      replyBar.classList.remove("hidden");
+      msgInput.focus();
+    }
+
+    cancelReply.onclick = () => {
+      activeReply = null;
+      replyBar.classList.add("hidden");
+    };
+
+    menuReply.onclick = () => {
+      if (menuTarget) setReply(menuTarget);
+      msgMenu.classList.add("hidden");
+    };
+
+    menuCopy.onclick = async () => {
+      if (menuTarget?.text) {
+        try { await navigator.clipboard.writeText(menuTarget.text); } catch {}
+      }
+      msgMenu.classList.add("hidden");
+    };
+
+    menuDelete.onclick = () => {
+      if (isAdmin && menuTarget?.id) {
+        remove(ref(db, "messages/" + menuTarget.id));
+      }
+      msgMenu.classList.add("hidden");
+    };
+
+    function sendMessage() {
+      const text = msgInput.value.trim();
+      if (!text || !currentUser) return;
+
+      push(messagesRef, {
+        user: currentUser,
+        isAdmin,
         text,
-        replyTo: replyTarget || null,
-        senderId: myId,
-        senderName: myName,
-        createdAt: firebase.database.ServerValue.TIMESTAMP
+        replyTo: activeReply ? { user: activeReply.user, text: activeReply.text } : null,
+        time: new Date().toLocaleTimeString("ar-IQ", { hour: "2-digit", minute: "2-digit" })
       });
-      msgInput.value = ""; replyTarget = null;
-      document.getElementById("replyBar").classList.add("hidden");
-      emojiPopover.classList.add("hidden");
-    } catch (err) { alert(T.sendErr + err.message); }
-  };
-</script>
+
+      msgInput.value = "";
+      activeReply = null;
+      replyBar.classList.add("hidden");
+      emojiPanel.classList.add("hidden");
+      msgInput.focus();
+    }
+
+    sendBtn.onclick = sendMessage;
+    msgInput.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") sendMessage();
+    });
+
+    function startListeners() {
+      if (started) return;
+      started = true;
+
+      onValue(pinnedRef, (snap) => {
+        const val = snap.val();
+        if (val) {
+          pinnedText.textContent = `📌 ${val}`;
+          pinnedBar.classList.remove("hidden");
+        } else {
+          pinnedBar.classList.add("hidden");
+        }
+      });
+
+      onChildAdded(messagesRef, (snap) => {
+        const id = snap.key;
+        const data = snap.val();
+        if (!data) return;
+
+        const mine = data.user === currentUser;
+        const row = document.createElement("div");
+        row.className = `msg-row ${mine ? "mine" : "other"}`;
+        row.id = `msg-${id}`;
+
+        const bubble = document.createElement("div");
+        bubble.className = "bubble";
+
+        const sender = document.createElement("div");
+        sender.className = "sender";
+        sender.textContent = data.user + (data.isAdmin ? " • مشرف" : "");
+        bubble.appendChild(sender);
+
+        if (data.replyTo?.text) {
+          const quote = document.createElement("div");
+          quote.className = "reply-quote";
+          quote.innerHTML = `<strong>${data.replyTo.user || "مستخدم"}</strong>`;
+          const qText = document.createElement("span");
+          qText.textContent = data.replyTo.text;
+          quote.appendChild(qText);
+          bubble.appendChild(quote);
+        }
+
+        const body = document.createElement("div");
+        body.className = "msg-text";
+        body.textContent = data.text;
+        bubble.appendChild(body);
+
+        const meta = document.createElement("div");
+        meta.className = "meta";
+        meta.textContent = data.time || "";
+        bubble.appendChild(meta);
+
+        const trigger = document.createElement("button");
+        trigger.type = "button";
+        trigger.className = "menu-trigger";
+        trigger.textContent = "⋮";
+        trigger.onclick = (e) => {
+          e.stopPropagation();
+          menuTarget = { id, user: data.user, text: data.text };
+          const rect = trigger.getBoundingClientRect();
+          msgMenu.style.top = `${Math.min(rect.bottom + 4, window.innerHeight - 140)}px`;
+          msgMenu.style.left = `${Math.max(12, Math.min(rect.left - 80, window.innerWidth - 155))}px`;
+          msgMenu.classList.remove("hidden");
+        };
+
+        row.appendChild(bubble);
+        row.appendChild(trigger);
+        messagesEl.appendChild(row);
+        messagesEl.scrollTop = messagesEl.scrollHeight;
+      });
+
+      onChildRemoved(messagesRef, (snap) => {
+        const el = document.getElementById(`msg-${snap.key}`);
+        if (el) el.remove();
+      });
+    }
+
+    syncUI();
+    if (currentUser) startListeners();
+  </script>
 </body>
 </html>
